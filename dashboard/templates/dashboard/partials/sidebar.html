@@ -1,0 +1,28 @@
+{% load static %}
+<div class="sidebar">
+  <h5>Lira City ACMS</h5>
+  <small>Admin Console</small>
+  <hr>
+  <a href="{% url 'dashboard:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+    <i class="fa fa-chart-line"></i> Dashboard
+  </a>
+  <a href="{% url 'dashboard:all_complaints' %}" class="{% if 'complaint' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="fa fa-file-alt"></i> All Complaints
+  </a>
+  <a href="{% url 'dashboard:departments' %}" class="{% if request.resolver_match.url_name == 'departments' %}active{% endif %}">
+    <i class="fa fa-building"></i> Departments
+  </a>
+  <a href="{% url 'dashboard:categories' %}" class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}">
+    <i class="fa fa-tags"></i> Categories
+  </a>
+  <a href="{% url 'dashboard:staff_management' %}" class="{% if request.resolver_match.url_name == 'staff_management' %}active{% endif %}">
+    <i class="fa fa-users"></i> Staff
+  </a>
+  <a href="{% url 'dashboard:reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+    <i class="fa fa-chart-bar"></i> Reports
+  </a>
+  <div class="nav-bottom">
+    <a href="{% url 'home' %}"><i class="fa fa-external-link-alt"></i> View Site</a>
+    <a href="{% url 'accounts:logout' %}"><i class="fa fa-sign-out-alt"></i> Sign Out</a>
+  </div>
+</div>

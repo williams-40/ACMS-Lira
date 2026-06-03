@@ -1,0 +1,45 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}FAQ – Lira ACMS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/faq.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="faq-page">
+    <div class="faq-header">
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything you need to know about using the ACMS platform.</p>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">How do I submit a complaint? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Click "Report Issue" from the homepage or navigation bar. Follow the 5-step wizard: select a category, describe the issue, mark the location, add contact details, then review and submit.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Do I need an account to report? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Yes, you need to register for a free account. This allows you to track your complaints, receive notifications, and view your complaint history.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">How do I track my complaint? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Use the "Track Issue" link in the navigation. Enter your reference number (e.g. ACMS-XXXXXXXX) to see real-time progress. You can also view all your complaints under "My Complaints" when logged in.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">How long does it take to resolve a complaint? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Resolution time varies by category and complexity. The dashboard shows our Mean Time To Resolution (MTTR). You will be notified when your complaint is updated or resolved.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">What categories of issues can I report? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">You can report Drainage, Pollution, Public Health, Street Cleaning, Street Lighting, and Water Services issues. More categories may be added by city administrators.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Is my personal information kept private? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Yes. Your contact information is used solely for follow-up by city officials and is never shared with the public. You can also opt out of including contact details when submitting.</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/faq.js' %}"></script>
+{% endblock %}

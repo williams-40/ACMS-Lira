@@ -1,0 +1,86 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}Complaint Categories – Lira ACMS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/categories.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="categories-page">
+    <div class="categories-header">
+        <h1>All Complaint Categories</h1>
+        <p>Select a category below to report an issue in that area. Each category is routed to the relevant city department.</p>
+    </div>
+
+    <div class="categories-grid">
+        {% for cat in categories %}
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">🏙️</div>
+                <span class="department-badge">{{ cat.department.name|default:"General" }}</span>
+            </div>
+            <h3 class="category-title">{{ cat.name }}</h3>
+            {% if cat.keywords %}<p class="category-keywords">Keywords: {{ cat.keywords|truncatechars:60 }}</p>{% endif %}
+            <a href="{% url 'submit_complaint' %}?category={{ cat.id }}" class="btn-report-category">Report Issue →</a>
+        </div>
+        {% empty %}
+        <!-- Fallback static cards (same visual as original) -->
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">🌊</div>
+                <span class="department-badge">Water Dept.</span>
+            </div>
+            <h3 class="category-title">Drainage</h3>
+            <p class="category-keywords">Blocked drains, flooding, poor stormwater runoff.</p>
+            <a href="{% url 'submit_complaint' %}?category=drainage" class="btn-report-category">Report Issue →</a>
+        </div>
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">🌿</div>
+                <span class="department-badge">Environment</span>
+            </div>
+            <h3 class="category-title">Pollution</h3>
+            <p class="category-keywords">Air, water, noise, and illegal dumping.</p>
+            <a href="{% url 'submit_complaint' %}?category=pollution" class="btn-report-category">Report Issue →</a>
+        </div>
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">🏥</div>
+                <span class="department-badge">Health Dept.</span>
+            </div>
+            <h3 class="category-title">Public Health</h3>
+            <p class="category-keywords">Disease vectors, sanitation, hygiene risks.</p>
+            <a href="{% url 'submit_complaint' %}?category=public_health" class="btn-report-category">Report Issue →</a>
+        </div>
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">🗑️</div>
+                <span class="department-badge">Sanitation</span>
+            </div>
+            <h3 class="category-title">Street Cleaning</h3>
+            <p class="category-keywords">Litter, uncollected waste, dirty public spaces.</p>
+            <a href="{% url 'submit_complaint' %}?category=street_cleaning" class="btn-report-category">Report Issue →</a>
+        </div>
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">💡</div>
+                <span class="department-badge">Infrastructure</span>
+            </div>
+            <h3 class="category-title">Street Lighting</h3>
+            <p class="category-keywords">Broken lights, dark spots, faulty poles.</p>
+            <a href="{% url 'submit_complaint' %}?category=street_lighting" class="btn-report-category">Report Issue →</a>
+        </div>
+        <div class="category-card">
+            <div class="card-header">
+                <div class="icon-box">💧</div>
+                <span class="department-badge">Water Dept.</span>
+            </div>
+            <h3 class="category-title">Water Services</h3>
+            <p class="category-keywords">Leaks, low pressure, supply interruptions.</p>
+            <a href="{% url 'submit_complaint' %}?category=water_services" class="btn-report-category">Report Issue →</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+/* ===== complaint_detail.css – Purple/Pink Theme ===== */
+:root {
+    --purple: #6C63FF; --purple-dark: #5A52D6; --purple-light: #EEF0FF;
+    --pink: #F26D7D; --mid: #9B5DE5; --navy: #0D2A52;
+    --text-dark: #1E293B; --text-muted: #64748B;
+    --bg-light: #F5F6FA; --white: #FFFFFF;
+    --shadow-sm: 0 4px 12px rgba(108,99,255,0.08);
+    --shadow-md: 0 10px 30px rgba(108,99,255,0.12);
+    --gradient: linear-gradient(135deg, var(--purple), var(--mid), var(--pink));
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
+.back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--text-muted); text-decoration: none;
+    font-weight: 600; font-size: 0.875rem; margin-bottom: 24px;
+    padding: 8px 16px; background: white; border-radius: 50px;
+    border: 1.5px solid #E2E8F0; transition: all 0.2s;
+}
+.back-link:hover { color: var(--purple); border-color: var(--purple); background: var(--purple-light); }
+.grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
+.sticky { position: sticky; top: 24px; }
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(108,99,255,0.1);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+}
+.top-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.ref {
+    background: var(--purple-light); color: var(--purple);
+    padding: 5px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 700; font-family: monospace;
+}
+.status {
+    background: #FEF3C7; color: #92400E;
+    padding: 5px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 600;
+}
+.category { color: var(--text-muted); font-size: 0.82rem; font-weight: 500; }
+.card h1 { font-size: 1.6rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+.desc { color: var(--text-muted); line-height: 1.7; font-size: 0.9rem; }
+.info-box {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    background: var(--bg-light); padding: 18px; border-radius: 14px; margin-top: 18px;
+}
+.info-box small { color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.7px; }
+.info-box p { margin: 5px 0 0; font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+.card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+.timeline { margin-top: 10px; position: relative; padding-left: 18px; }
+.timeline::before {
+    content: ""; position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--purple), var(--pink));
+    border-radius: 2px; opacity: 0.25;
+}
+.timeline-item { display: flex; gap: 14px; margin-bottom: 22px; position: relative; }
+.dot {
+    width: 12px; height: 12px; background: #CBD5E1;
+    border-radius: 50%; margin-top: 5px; z-index: 1; flex-shrink: 0;
+    border: 2px solid white; box-shadow: 0 0 0 2px #CBD5E1;
+}
+.dot.active { background: var(--purple); box-shadow: 0 0 0 3px rgba(108,99,255,0.2); }
+.timeline-item b { font-size: 0.875rem; color: var(--navy); font-weight: 700; }
+.timeline-item p { font-size: 0.82rem; color: var(--text-muted); margin: 3px 0; }
+.timeline-item small { font-size: 0.75rem; color: #94A3B8; }
+.help-box {
+    margin-top: 20px; background: var(--purple-light);
+    padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(108,99,255,0.15);
+}
+.help-box p { font-size: 0.875rem; color: var(--navy); margin-bottom: 4px; }
+.phone { color: var(--purple) !important; font-weight: 700; }
+.muted { color: var(--text-muted); font-size: 0.875rem; }
+.attachments-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.attachment-item { display: inline-block; }
+.attachment-img {
+    width: 110px; height: 110px; object-fit: cover;
+    border-radius: 12px; border: 2px solid #E2E8F0; transition: all 0.2s;
+    display: block;
+}
+.attachment-img:hover { transform: scale(1.04); box-shadow: var(--shadow-md); border-color: var(--purple); }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }

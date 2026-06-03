@@ -1,0 +1,85 @@
+{% extends 'dashboard/dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/staff_management.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">Staff Management</h1>
+        <p class="text-muted">Promote citizens to staff/admin and assign departments.</p>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3">NAME</th>
+                            <th class="py-3">PHONE</th>
+                            <th class="py-3">ROLE</th>
+                            <th class="pe-4 py-3">DEPARTMENT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center user-avatar">
+                                        {{ user.username|slice:":1"|upper }}
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-semibold">{{ user.get_full_name|default:user.username }}</h6>
+                                        <small class="text-muted">⚯ {{ user.role|lower }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3 text-secondary">{{ user.phone_number|default:"—" }}</td>
+                            <td class="py-3">
+                                <form method="post" class="row g-1 align-items-center">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ user.id }}">
+                                    <div class="col-auto">
+                                        <select name="role" class="form-select form-select-sm rounded-pill" style="width: 140px;" onchange="this.form.submit()">
+                                            <option value="citizen" {% if user.role == 'citizen' %}selected{% endif %}>Citizen</option>
+                                            <option value="staff" {% if user.role == 'staff' %}selected{% endif %}>Staff</option>
+                                            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                                        </select>
+                                    </div>
+                                </form>
+                            </td>
+                            <td class="pe-4 py-3">
+                                <form method="post" class="row g-1 align-items-center">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ user.id }}">
+                                    <div class="col-auto">
+                                        <select name="department" class="form-select form-select-sm rounded-pill" style="width: 190px;" onchange="this.form.submit()" {% if user.role not in 'staff,admin' %}disabled{% endif %}>
+                                            <option value="">Select department</option>
+                                            {% for dept in departments %}
+                                                <option value="{{ dept.id }}" {% if user.department and user.department.id == dept.id %}selected{% endif %}>{{ dept.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">No users found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-muted small">
+        💡 Tip: Have new users sign up via the <a href="{% url 'accounts:register' %}">Register page</a>, then promote them here.
+    </div>
+</div>
+{% endblock %}

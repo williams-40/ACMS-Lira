@@ -1,0 +1,46 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Notifications – Lira 311{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/notifications.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+  <div class="header">
+    <h1>Notifications</h1>
+    <p>Updates about your reported complaints.</p>
+  </div>
+
+  <div class="card">
+    {% for notif in notifications %}
+    <div class="notification {% if not notif.is_sent %}unread{% endif %}">
+      <div class="icon">
+        {% if notif.notification_type == 'email' %}📧{% else %}📱{% endif %}
+      </div>
+      <div class="content">
+        <div class="top">
+          <strong>{{ notif.message|truncatechars:40 }}</strong>
+          <span class="ref">Ref: {{ notif.complaint.reference_number|default:"—" }}</span>
+          {% if not notif.is_sent %}
+            <span class="badge">NEW</span>
+          {% endif %}
+        </div>
+        <p class="message">{{ notif.message }}</p>
+        <p class="time">{{ notif.timestamp|date:"d/m/Y H:i" }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-msg">
+      <p>No notifications yet.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% endblock %}

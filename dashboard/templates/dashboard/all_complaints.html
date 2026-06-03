@@ -1,0 +1,103 @@
+{% extends 'dashboard/dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/all_complaints.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>All Complaints</h1>
+    <p>{{ total_count }} of {{ grand_total }} complaints</p>
+
+    <div class="filters">
+        <form method="get" id="filterForm" style="display: flex; gap: 10px; width: 100%;">
+            <input type="text" name="q" id="searchInput" placeholder="Search..." value="{{ search_query }}" autocomplete="off">
+            <select name="status" id="statusSelect">
+                <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All statuses</option>
+                {% for s in statuses %}
+                    <option value="{{ s.id }}" {% if status_filter|stringformat:'s' == s.id|stringformat:'s' %}selected{% endif %}>
+                        {{ s.get_status_name_display }}
+                    </option>
+                {% endfor %}
+            </select>
+            <select name="department" id="deptSelect">
+                <option value="all" {% if dept_filter == 'all' %}selected{% endif %}>All departments</option>
+                {% for d in departments %}
+                    <option value="{{ d.id }}" {% if dept_filter == d.id|stringformat:'s' %}selected{% endif %}>{{ d.name }}</option>
+                {% endfor %}
+            </select>
+            <select name="category" id="catSelect">
+                <option value="all" {% if cat_filter == 'all' %}selected{% endif %}>All categories</option>
+                {% for c in categories %}
+                    <option value="{{ c.id }}" {% if cat_filter == c.id|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Ref</th>
+                    <th>Complaint</th>
+                    <th>Category</th>
+                    <th>Department</th>
+                    <th>Citizen</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for comp in complaints %}
+                <tr>
+                    <td class="mono">{{ comp.reference_number }}</td>
+                    <td>
+                        <strong>{{ comp.title }}</strong>
+                        <div class="muted">{{ comp.location|default:"No location" }}</div>
+                    </td>
+                    <td>{{ comp.category.name|default:"—" }}</td>
+                    <td>{{ comp.category.department.name|default:"—" }}</td>
+                    <td>{{ comp.citizen.username|default:"Anonymous" }}</td>
+                    <td>{{ comp.timestamp|date:"d/m/Y" }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if comp.status.status_name == 'pending' %}pending
+                            {% elif comp.status.status_name == 'in_progress' %}in_progress
+                            {% elif comp.status.status_name == 'resolved' %}resolved
+                            {% else %}in_progress{% endif %}">
+                            {{ comp.status.get_status_name_display|default:"In Progress" }}
+                        </span>
+                    </td>
+                    <td><a href="{% url 'dashboard:complaint_detail_admin' comp.id %}" class="btn">Open →</a></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center">No complaints match your filters.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if complaints.has_other_pages %}
+    <div class="pagination mt-3 d-flex justify-content-center">
+        <ul class="pagination">
+            {% if complaints.has_previous %}
+                <li><a href="?page=1&q={{ search_query }}&status={{ status_filter }}&department={{ dept_filter }}&category={{ cat_filter }}">First</a></li>
+                <li><a href="?page={{ complaints.previous_page_number }}&q={{ search_query }}&status={{ status_filter }}&department={{ dept_filter }}&category={{ cat_filter }}">Previous</a></li>
+            {% endif %}
+            <li class="active">Page {{ complaints.number }} of {{ complaints.paginator.num_pages }}</li>
+            {% if complaints.has_next %}
+                <li><a href="?page={{ complaints.next_page_number }}&q={{ search_query }}&status={{ status_filter }}&department={{ dept_filter }}&category={{ cat_filter }}">Next</a></li>
+                <li><a href="?page={{ complaints.paginator.num_pages }}&q={{ search_query }}&status={{ status_filter }}&department={{ dept_filter }}&category={{ cat_filter }}">Last</a></li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<script src="{% static 'dashboard/js/all_complaints.js' %}"></script>
+{% endblock %}

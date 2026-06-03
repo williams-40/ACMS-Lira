@@ -1,0 +1,123 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Lira ACMS</h1>
+        <p>Report, track and non‑emergency services</p>
+        <div class="hero-buttons">
+            <a href="{% url 'submit_complaint' %}" class="btn btn-primary">📝 Report Issue</a>
+            <a href="{% url 'check_status' %}" class="btn btn-secondary">🔍 Track Issue</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features / Categories Section -->
+<section class="features">
+    <div class="container">
+        <h2>What can you report?</h2>
+        <div class="feature-grid">
+            <!-- Drainage -->
+            <div class="feature-card">
+                <img src="{% static 'images/features/drainage.jpeg' %}" alt="Drainage" class="feature-img">
+                <h3>Drainage</h3>
+                <p>Blocked drains, flooding, poor stormwater runoff.</p>
+                <div class="card-footer">
+                    <a href="{% url 'submit_complaint' %}?category=drainage" class="btn btn-report">Report Issue →</a>
+                </div>
+            </div>
+            <!-- Pollution -->
+            <div class="feature-card">
+                <img src="{% static 'images/features/env_1.jpeg' %}" alt="Pollution" class="feature-img">
+                <h3>Pollution</h3>
+                <p>Air, water, noise, and illegal dumping.</p>
+                <div class="card-footer">
+                    <a href="{% url 'submit_complaint' %}?category=pollution" class="btn btn-report">Report Issue →</a>
+                </div>
+            </div>
+            <!-- Public Health -->
+            <div class="feature-card">
+                <img src="{% static 'images/features/public_1.png' %}" alt="Public Health" class="feature-img">
+                <h3>Public Health</h3>
+                <p>Disease vectors, sanitation, hygiene risks.</p>
+                <div class="card-footer">
+                    <a href="{% url 'submit_complaint' %}?category=public_health" class="btn btn-report">Report Issue →</a>
+                </div>
+            </div>
+            <!-- Street Cleaning -->
+            <div class="feature-card">
+                <img src="{% static 'images/features/waste_mgt_2.png' %}" alt="Street Cleaning" class="feature-img">
+                <h3>Street Cleaning</h3>
+                <p>Litter, uncollected waste, dirty public spaces.</p>
+                <div class="card-footer">
+                    <a href="{% url 'submit_complaint' %}?category=street_cleaning" class="btn btn-report">Report Issue →</a>
+                </div>
+            </div>
+            <!-- Street Lighting -->
+            <div class="feature-card">
+                <img src="{% static 'images/features/road_1.png' %}" alt="Street Lighting" class="feature-img">
+                <h3>Street Lighting</h3>
+                <p>Broken lights, dark spots, faulty poles.</p>
+                <div class="card-footer">
+                    <a href="{% url 'submit_complaint' %}?category=street_lighting" class="btn btn-report">Report Issue →</a>
+                </div>
+            </div>
+            <!-- Water Services -->
+            <div class="feature-card">
+                <img src="{% static 'images/features/water_1.png' %}" alt="Water Services" class="feature-img">
+                <h3>Water Services</h3>
+                <p>Leaks, low pressure, supply interruptions.</p>
+                <div class="card-footer">
+                    <a href="{% url 'submit_complaint' %}?category=water_services" class="btn btn-report">Report Issue →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Submit Complaint</h3>
+                <p>Fill out our simple online form – add location, photos, and description.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Get Reference Number</h3>
+                <p>Receive a unique tracking code to monitor progress.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>City Officials Act</h3>
+                <p>Your complaint is assigned to the right department automatically.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Track & Resolve</h3>
+                <p>Get real‑time updates and feedback when resolved.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta">
+    <div class="container">
+        <h2>Ready to make a difference?</h2>
+        <p>Join thousands of citizens improving Lira City.</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-report">Create Account</a>
+        <a href="{% url 'submit_complaint' %}" class="btn btn-report btn-outline-light">Report Issue</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}Report Issue – Lira 311{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/submit_complaint.css' %}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<div class="complaint-wizard">
+    <!-- Progress steps (5 steps) -->
+    <div class="progress-steps">
+        <div class="step active" data-step="1"><span class="step-num">1</span><span>Category</span></div>
+        <div class="step" data-step="2"><span class="step-num">2</span><span>Details</span></div>
+        <div class="step" data-step="3"><span class="step-num">3</span><span>Location</span></div>
+        <div class="step" data-step="4"><span class="step-num">4</span><span>Contact</span></div>
+        <div class="step" data-step="5"><span class="step-num">5</span><span>Review</span></div>
+    </div>
+
+    <form id="complaintForm" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- STEP 1: Category & Priority -->
+        <div class="step-panel active" data-step="1">
+            <h2>Select issue type & priority</h2>
+            <div class="form-group"><label>Category *</label>{{ form.category }}</div>
+            <div class="form-group"><label>Priority *</label>{{ form.priority }}</div>
+            <div class="nav-buttons"><button type="button" class="btn-next">Next</button></div>
+        </div>
+
+        <!-- STEP 2: Details (Title, Description, Photo) -->
+        <div class="step-panel" data-step="2">
+            <h2>Describe the issue</h2>
+            <div class="form-group"><label>Short title *</label>{{ form.title }}</div>
+            <div class="form-group"><label>Description *</label>{{ form.description }}</div>
+            <div class="form-group">
+                <label>Attach photo (optional)</label>
+                <input type="file" name="attachments" id="id_attachments" multiple accept="image/*">
+                <div id="preview" class="preview-area"></div>
+            </div>
+            <div class="nav-buttons">
+                <button type="button" class="btn-prev">Back</button>
+                <button type="button" class="btn-next">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Location -->
+        <div class="step-panel" data-step="3">
+            <h2>Where did it happen?</h2>
+            <div class="form-group">
+                <label>Address / landmark</label>
+                {{ form.location }}
+                <button type="button" id="useMyLocation" class="secondary-btn">📍 Use my current location</button>
+            </div>
+            <div id="locationMap" style="height: 250px; border-radius: 12px; margin-top: 10px;"></div>
+            <div class="nav-buttons">
+                <button type="button" class="btn-prev">Back</button>
+                <button type="button" class="btn-next">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 4: Contact Information (integrated from your snippet) -->
+        <div class="step-panel" data-step="4">
+            <h2>Contact Information</h2>
+            <p class="info-text">
+                Please consider providing your contact information, as it allows us to contact you with follow‑up questions.
+                Your information is for internal use only and will not be shared with the public.
+            </p>
+            <div class="checkbox">
+                <input type="checkbox" id="includeContact" name="include_contact" checked>
+                <label for="includeContact">Include my contact details</label>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="submitter_name" id="submitter_name" value="{{ user.get_full_name|default:user.username }}">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="submitter_email" id="submitter_email" value="{{ user.email }}">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="submitter_phone" id="submitter_phone" value="{{ user.phone_number|default:'' }}">
+            </div>
+            <div class="nav-buttons">
+                <button type="button" class="btn-prev">Back</button>
+                <button type="button" class="btn-next">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 5: Review & Submit with right-aligned edit buttons -->
+        <div class="step-panel" data-step="5">
+            <h2>Review & submit</h2>
+            <div class="review-card">
+                <div class="review-row">
+                    <span><strong>Category:</strong> <span id="reviewCat"></span></span>
+                    <button type="button" class="edit-link" data-goto="1">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Priority:</strong> <span id="reviewPriority"></span></span>
+                    <button type="button" class="edit-link" data-goto="1">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Title:</strong> <span id="reviewTitle"></span></span>
+                    <button type="button" class="edit-link" data-goto="2">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Description:</strong> <span id="reviewDesc"></span></span>
+                    <button type="button" class="edit-link" data-goto="2">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Location:</strong> <span id="reviewLoc"></span></span>
+                    <button type="button" class="edit-link" data-goto="3">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Contact included:</strong> <span id="reviewContact"></span></span>
+                    <button type="button" class="edit-link" data-goto="4">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Name:</strong> <span id="reviewName"></span></span>
+                    <button type="button" class="edit-link" data-goto="4">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Email:</strong> <span id="reviewEmail"></span></span>
+                    <button type="button" class="edit-link" data-goto="4">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Phone:</strong> <span id="reviewPhone"></span></span>
+                    <button type="button" class="edit-link" data-goto="4">Edit</button>
+                </div>
+                <div class="review-row">
+                    <span><strong>Photo:</strong> <span id="reviewImgStatus"></span></span>
+                    <button type="button" class="edit-link" data-goto="2">Edit</button>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button type="button" class="btn-prev">Back</button>
+                <button type="submit" class="btn-submit">Submit report</button>
+            </div>
+        </div>
+
+<!-- Success modal -->
+<div id="successModal" class="success-modal">
+    <div class="success-content">
+        <h2>✅ Complaint submitted!</h2>
+        <p>Your reference number: <strong id="refNumber"></strong></p>
+        <p>You can track its status using this number.</p>
+        <a href="{% url 'accounts:my_complaints' %}" class="btn btn-primary">Back to my complaints</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/submit_complaint.js' %}"></script>
+<script>
+    // Toggle contact fields enable/disable based on checkbox
+    const contactCheckbox = document.getElementById('includeContact');
+    const contactFields = ['submitter_name', 'submitter_email', 'submitter_phone'];
+    function toggleContactFields() {
+        const enabled = contactCheckbox.checked;
+        contactFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            field.disabled = !enabled;
+            field.classList.toggle('disabled', !enabled);
+        });
+    }
+    contactCheckbox.addEventListener('change', toggleContactFields);
+    toggleContactFields(); // initial state
+</script>
+{% endblock %}

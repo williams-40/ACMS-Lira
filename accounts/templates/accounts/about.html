@@ -1,0 +1,40 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}About – Lira ACMS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <div class="about-header">
+        <h1>About ACMS Lira City</h1>
+        <p>The Automated Complaint Management System is a final‑year engineering project built to connect Lira City citizens with the municipal services they need.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <h3>Our Mission</h3>
+            <p>Streamline municipal complaint handling so that every citizen's voice is heard and acted upon in a timely, transparent manner.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏗️</div>
+            <h3>What We Built</h3>
+            <p>A Django-based web platform with role-based access, automated routing, real-time tracking, and an analytics dashboard for city officials.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🌍</div>
+            <h3>Our Impact</h3>
+            <p>Designed specifically for Lira City, Uganda — bridging the gap between citizens and local government to improve public services for all.</p>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Ready to report an issue?</h2>
+        <p>Help us improve Lira City by submitting your complaint today.</p>
+        <a href="{% url 'submit_complaint' %}" class="btn btn-primary">📝 Report an Issue</a>
+    </div>
+</div>
+{% endblock %}

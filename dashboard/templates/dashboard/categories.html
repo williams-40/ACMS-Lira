@@ -1,0 +1,113 @@
+{% extends 'dashboard/dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/categories.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="categories-container">
+    <div class="categories-header">
+        <div>
+            <h1>Categories</h1>
+            <p>Categories used to classify and route incoming complaints.</p>
+        </div>
+        {% if user.role == 'admin' %}
+        <button id="openCategoryModalBtn" class="btn-add">+ Add category</button>
+        {% endif %}
+    </div>
+
+    <div class="categories-card">
+        <div class="table-responsive">
+            <table class="categories-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Department</th>
+                        <th>Keywords</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat in categories %}
+                    <tr>
+                        <td>
+                            <div class="category-name">
+                                <div class="icon-placeholder"><i class="fa fa-tag"></i></div>
+                                <span>{{ cat.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ cat.department.name|default:"—" }}</td>
+                        <td>
+                            <div class="keywords-list">
+                                {% if cat.keywords %}
+                                    {% for kw in cat.keywords.split|slice:":3" %}
+                                        <span class="keyword-badge">{{ kw }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="actions">
+                            {% if user.role == 'admin' %}
+                            <form method="post" onsubmit="return confirm('Delete this category?')">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="category_id" value="{{ cat.id }}">
+                                <button type="submit" class="btn-delete"><i class="fa fa-trash"></i></button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state">No categories yet. Click "Add category" to create one.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Modal for adding category -->
+<div id="addCategoryModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2>New category</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form method="post" id="addCategoryForm">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="catName">Name</label>
+                    <input type="text" id="catName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="catDepartment">Department</label>
+                    <select id="catDepartment" name="department" required>
+                        <option value="">Select department</option>
+                        {% for dept in departments %}
+                            <option value="{{ dept.id }}">{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="catKeywords">Keywords (comma-separated)</label>
+                    <input type="text" id="catKeywords" name="keywords" placeholder="pothole, road, tarmac">
+                    <small>Enter keywords that help route similar complaints.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="btn-create">Create</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'dashboard/js/categories.js' %}"></script>
+{% endblock %}

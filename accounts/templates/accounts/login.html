@@ -1,0 +1,47 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-header">
+        <h1>ACMS - Lira City</h1>
+        <p>Login to your account</p>
+    </div>
+    <div class="auth-form">
+        <form method="post" id="loginForm">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username or Email</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                {{ form.password }}
+            </div>
+            <!-- Forgot password link -->
+            <div class="forgot-password">
+                <a href="{% url 'accounts:password_reset' %}" class="small">Forgot password?</a>
+            </div>
+            <button type="submit">Login</button>
+            <div class="auth-footer">
+                Don't have an account? <a href="{% url 'accounts:register' %}">Register here</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        if (!validateLogin('id_username', 'id_password')) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

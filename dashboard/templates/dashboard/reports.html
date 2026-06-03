@@ -1,0 +1,60 @@
+{% extends 'dashboard/dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/reports.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="reports-container">
+    <div class="reports-header">
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>Insights to support evidence-based decision-making.</p>
+        </div>
+        <a href="{% url 'dashboard:export_reports' %}" class="btn-export">
+            <i class="fa fa-download"></i> Export CSV
+        </a>
+    </div>
+
+    <div class="charts-grid">
+        <!-- Complaints by department (horizontal bar) -->
+        <div class="chart-card">
+            <h3>Complaints by department</h3>
+            <div class="chart-container">
+                <canvas id="deptChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+
+        <!-- Status overview (pie chart) -->
+        <div class="chart-card">
+            <h3>Status overview</h3>
+            <div class="chart-container">
+                <canvas id="statusChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+
+        <!-- Monthly trends (line chart) -->
+        <div class="chart-card full-width">
+            <h3>Monthly trends</h3>
+            <div class="chart-container">
+                <canvas id="trendChart" width="800" height="300"></canvas>
+            </div>
+        </div>
+
+        <!-- MTTR by department (bar chart) -->
+        <div class="chart-card full-width">
+            <h3>Mean Time To Resolution (MTTR)</h3>
+            <p class="chart-subtitle">Days to close complaints, by department</p>
+            <div class="chart-container">
+                <canvas id="mttrChart" width="800" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ chart_data|json_script:"chart-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'dashboard/js/reports.js' %}"></script>
+{% endblock %}

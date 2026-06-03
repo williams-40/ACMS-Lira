@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 – Page Not Found | ACMS Lira City</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--purple:#6C63FF;--pink:#F26D7D;--navy:#0D2A52;--gradient:linear-gradient(135deg,var(--purple),#9B5DE5,var(--pink));}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#F5F6FA;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;}
+        .container{max-width:480px;}
+        .code{font-size:6rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:16px;}
+        h1{color:var(--navy);font-size:1.6rem;font-weight:800;margin-bottom:10px;}
+        p{color:#64748B;margin-bottom:28px;line-height:1.6;}
+        a{display:inline-block;background:var(--gradient);color:white;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;box-shadow:0 4px 14px rgba(108,99,255,0.3);transition:transform 0.2s;}
+        a:hover{transform:translateY(-2px);}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="code">404</div>
+        <h1>Page Not Found</h1>
+        <p>The page you're looking for doesn't exist or has been moved.</p>
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

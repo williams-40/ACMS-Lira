@@ -1,0 +1,29 @@
+{% load static %}
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-brand">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'images/Lira_logo_3.png' %}" alt="Lira City Logo" class="logo-img">
+                ACMS Lira City
+            </a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'complaint_categories' %}">Complaint Categories</a></li>
+            <li><a href="{% url 'accounts:notifications' %}">Notifications</a></li>
+            <li><a href="{% url 'check_status' %}">Check Status</a></li>
+            <li><a href="{% url 'faq' %}">FAQ</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'accounts:my_complaints' %}">My Complaints</a></li>
+                <li><a href="{% url 'accounts:logout' %}">Logout</a></li>
+            {% else %}
+                <li><a href="{% url 'accounts:register' %}">Register</a></li>
+                <li><a href="{% url 'accounts:login' %}">Login</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>

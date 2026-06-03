@@ -1,0 +1,32 @@
+<div class="card p-4">
+  <div class="d-flex justify-content-between">
+    <h5>Recent complaints</h5>
+    <a href="#">View all</a>
+  </div>
+  <table class="table mt-3">
+    <thead>
+      <tr><th>Reference</th><th>Title</th><th>Category</th><th>Department</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for comp in recent_complaints %}
+      <tr>
+        <td>{{ comp.reference_number }}</td>
+        <td><a href="#" class="text-decoration-none fw-semibold">{{ comp.title }}</a></td>
+        <td>{{ comp.category.name|default:"—" }}</td>
+        <td>{{ comp.category.department.name|default:"—" }}</td>
+        <td>
+          <span class="badge 
+            {% if comp.status.status_name == 'pending' %}bg-warning text-dark
+            {% elif comp.status.status_name == 'in_progress' %}bg-info text-dark
+            {% elif comp.status.status_name == 'resolved' %}bg-success
+            {% else %}bg-primary{% endif %}">
+            {{ comp.status.get_status_name_display|default:"Submitted" }}
+          </span>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No complaints found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

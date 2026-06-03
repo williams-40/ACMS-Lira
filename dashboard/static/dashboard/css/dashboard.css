@@ -1,0 +1,119 @@
+/* ===== dashboard.css – Purple/Pink Theme (matches frontend) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --purple: #6C63FF; --purple-dark: #5A52D6; --purple-light: #EEF0FF;
+    --pink: #F26D7D; --mid: #9B5DE5; --navy: #0D2A52;
+    --text-dark: #1E293B; --text-muted: #64748B;
+    --bg-light: #F5F6FA; --white: #FFFFFF;
+    --gradient: linear-gradient(135deg, var(--purple), var(--mid), var(--pink));
+    --shadow-sm: 0 4px 12px rgba(108,99,255,0.08);
+    --shadow-md: 0 10px 30px rgba(108,99,255,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* === Sidebar === */
+.sidebar {
+    height: 100vh;
+    background: var(--navy);
+    color: white;
+    position: fixed;
+    width: 250px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    border-right: 1px solid rgba(108,99,255,0.1);
+}
+.sidebar h5 {
+    font-size: 1rem; font-weight: 800;
+    color: white; margin-bottom: 2px;
+    padding: 0 8px;
+}
+.sidebar small { color: #94A3B8; font-size: 0.72rem; padding: 0 8px; margin-bottom: 20px; display: block; }
+.sidebar hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+.sidebar a {
+    color: #94A3B8;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 0.875rem; font-weight: 500;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+}
+.sidebar a:hover { background: rgba(108,99,255,0.15); color: white; }
+.sidebar a.active { background: var(--gradient); color: white; box-shadow: 0 4px 12px rgba(108,99,255,0.3); }
+.sidebar .nav-bottom { margin-top: auto; }
+
+/* === Content === */
+.content { margin-left: 250px; padding: 28px; min-height: 100vh; }
+
+/* === Cards === */
+.card {
+    border: 1.5px solid rgba(108,99,255,0.1) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: all 0.25s ease;
+    background: var(--white) !important;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md) !important; }
+
+/* === KPI icons === */
+.kpi-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center;
+    justify-content: center; font-size: 18px;
+}
+
+/* === Bootstrap overrides for theme === */
+.btn-primary {
+    background: var(--gradient) !important;
+    border: none !important;
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(108,99,255,0.3) !important;
+    transition: all 0.25s !important;
+}
+.btn-primary:hover { transform: translateY(-1px) !important; box-shadow: 0 6px 20px rgba(108,99,255,0.4) !important; }
+.btn-outline-secondary {
+    border-color: rgba(108,99,255,0.3) !important;
+    color: var(--purple) !important;
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+}
+.btn-outline-secondary:hover { background: var(--purple) !important; border-color: var(--purple) !important; color: white !important; }
+.form-select, .form-control {
+    border: 1.5px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    font-family: inherit !important;
+}
+.form-select:focus, .form-control:focus {
+    border-color: var(--purple) !important;
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.12) !important;
+}
+.badge {
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.2px !important;
+}
+.table { font-size: 0.875rem !important; }
+.table thead th { font-weight: 700 !important; color: var(--text-muted) !important; font-size: 0.72rem !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; padding: 14px 16px !important; background: var(--bg-light) !important; border: none !important; }
+.table tbody td { padding: 14px 16px !important; border-color: #F1F5F9 !important; vertical-align: middle !important; }
+.table tbody tr:hover { background: #FAFBFF !important; }
+
+/* Timeline */
+.timeline-dot {
+    width: 10px; height: 10px;
+    background: var(--gradient);
+    border-radius: 50%; margin-top: 5px;
+    flex-shrink: 0;
+}
+.timeline-line { width: 2px; height: 20px; background: #E2E8F0; margin: 4px 0 4px 4px; }

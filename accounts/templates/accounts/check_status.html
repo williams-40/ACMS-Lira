@@ -1,0 +1,129 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Track Complaint – Lira 311{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/check_status.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="track-container">
+
+    <!-- HEADER SECTION -->
+    <div class="track-header">
+        <h1>Track a Complaint</h1>
+        <p>Use your reference number to see real‑time progress.</p>
+    </div>
+
+    <!-- SEARCH FORM -->
+    <form method="post" class="search-wrapper">
+        {% csrf_token %}
+        <input type="text" name="reference_number" 
+               placeholder="Enter reference number (e.g. ACMS-964D7417)" 
+               value="{{ request.POST.reference_number }}">
+        <button type="submit">Track</button>
+    </form>
+
+    {% if not_found %}
+    <div class="alert alert-error">
+        <span>⚠️</span> Complaint with reference “{{ request.POST.reference_number }}” not found.
+    </div>
+    {% endif %}
+
+    {% if complaint %}
+    <!-- COMPLAINT CARD -->
+    <div class="complaint-card">
+        <div class="top-row">
+            <span class="ref">{{ complaint.reference_number }}</span>
+            <span class="status">
+                <span class="dot"></span>
+                {{ complaint.status.get_status_name_display }}
+            </span>
+        </div>
+
+        <h2>{{ complaint.title }}</h2>
+        <p class="location">{{ complaint.location|default:"Location not specified" }}</p>
+
+        <div class="steps">
+            {% with status=complaint.status.status_name %}
+            <!-- STEP 1: Submitted -->
+            <div class="step 
+                {% if status == 'pending' or status == 'in_progress' or status == 'resolved' %}done{% endif %}">
+                <div class="circle">
+                    {% if status == 'pending' or status == 'in_progress' or status == 'resolved' %}✔{% else %}1{% endif %}
+                </div>
+                <div>
+                    <small>STEP 1</small>
+                    <p>Submitted</p>
+                </div>
+            </div>
+            <!-- STEP 2: Assigned -->
+            <div class="step 
+                {% if status == 'in_progress' or status == 'resolved' %}done
+                {% elif status == 'pending' %}active{% endif %}">
+                <div class="circle">
+                    {% if status == 'in_progress' or status == 'resolved' %}✔{% else %}2{% endif %}
+                </div>
+                <div>
+                    <small>STEP 2</small>
+                    <p>Assigned</p>
+                </div>
+            </div>
+            <!-- STEP 3: In Progress -->
+            <div class="step 
+                {% if status == 'in_progress' %}active
+                {% elif status == 'resolved' %}done{% endif %}">
+                <div class="circle">
+                    {% if status == 'resolved' %}✔{% else %}3{% endif %}
+                </div>
+                <div>
+                    <small>STEP 3</small>
+                    <p>In Progress</p>
+                </div>
+            </div>
+            <!-- STEP 4: Resolved -->
+            <div class="step {% if status == 'resolved' %}done{% endif %}">
+                <div class="circle">{% if status == 'resolved' %}✔{% else %}4{% endif %}</div>
+                <div>
+                    <small>STEP 4</small>
+                    <p>Resolved</p>
+                </div>
+            </div>
+            {% endwith %}
+        </div>
+
+        <div class="details-link">
+            <a href="{% url 'accounts:complaint_detail' complaint.reference_number %}">See full details →</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- RECENT COMPLAINTS – status badge on the right -->
+    <div class="recent-section">
+        <h3>Recently submitted</h3>
+        <ul class="recent-list">
+            {% for c in recent_complaints|slice:":5" %}
+            <li>
+                <span class="recent-ref">{{ c.reference_number }}</span>
+                <span class="recent-title">{{ c.title|truncatechars:40 }}</span>
+                <!-- Status badge aligned to the right via CSS flex -->
+                {% if c.status %}
+                    <span class="status-badge status-{{ c.status.status_name }}">
+                        {{ c.status.get_status_name_display }}
+                    </span>
+                {% else %}
+                    <span class="status-badge status-pending">No status</span>
+                {% endif %}
+            </li>
+            {% empty %}
+            <li>No complaints yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/check_status.js' %}"></script>
+{% endblock %}

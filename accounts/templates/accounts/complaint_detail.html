@@ -1,0 +1,112 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Complaint Details – {{ complaint.reference_number }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/complaint_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+  <a href="{% url 'accounts:my_complaints' %}" class="back-link">← Back to my complaints</a>
+
+  <div class="grid">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <div class="card">
+        <div class="top-row">
+          <span class="ref">{{ complaint.reference_number }}</span>
+          <span class="status">● {{ complaint.status.get_status_name_display|default:"In Progress" }}</span>
+          <span class="category">· {{ complaint.category.name|default:"Road Damage" }}</span>
+        </div>
+
+        <h1>{{ complaint.title }}</h1>
+        <p class="desc">{{ complaint.description }}</p>
+
+        <div class="info-box">
+          <div>
+            <small>LOCATION</small>
+            <p>{{ complaint.location|default:"Not specified" }}</p>
+          </div>
+          <div>
+            <small>REPORTED ON</small>
+            <p>{{ complaint.timestamp|date:"d/m/Y, H:i" }}</p>
+          </div>
+          <div>
+            <small>DEPARTMENT</small>
+            <p>{{ complaint.category.department.name|default:"Not assigned" }}</p>
+          </div>
+          <div>
+            <small>ASSIGNED TO</small>
+            <p>{% with last_assign=complaint.assignments.last %}{{ last_assign.assigned_to.username|default:"Not yet assigned" }}{% endwith %}</p>
+          </div>
+        </div>
+      </div>
+
+        <div class="card">
+            <h3>Attachments</h3>
+            {% with attachments=complaint.attachments.all %}
+                {% if attachments %}
+                    <div class="attachments-grid">
+                        {% for att in attachments %}
+                            <div class="attachment-item">
+                                {% if att.file.url|lower|slice:"-4:" in ".jpg,.png,.jpeg,.gif,.webp" %}
+                                    <a href="{{ att.file.url }}" target="_blank">
+                                        <img src="{{ att.file.url }}" alt="Attachment" class="attachment-img">
+                                    </a>
+                                {% else %}
+                                    <a href="{{ att.file.url }}" target="_blank">📄 {{ att.file.name|slice:"20" }}…</a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="muted">No attachments uploaded.</p>
+                {% endif %}
+            {% endwith %}
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN (Sticky timeline) -->
+    <div>
+
+      <div class="card sticky">
+
+        <h3>Activity timeline</h3>
+
+        <div class="timeline">
+          {% for event in timeline %}
+          <div class="timeline-item">
+            <div class="dot {% if forloop.last and complaint.status.status_name == 'in_progress' %}active{% endif %}"></div>
+            <div>
+              <b>{{ event.title }}</b>
+              <p>{{ event.description }}</p>
+              <small>{{ event.actor }} · {{ event.timestamp|date:"d/m/Y" }}</small>
+            </div>
+          </div>
+          {% empty %}
+          <p>No timeline events yet.</p>
+          {% endfor %}
+        </div>
+
+        <div class="help-box">
+          <p><b>Need to add more info?</b></p>
+          <p>Contact your assigned department.</p>
+          <p class="phone">📞 0800-LIRA-CITY</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

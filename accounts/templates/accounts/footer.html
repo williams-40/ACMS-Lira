@@ -1,0 +1,65 @@
+{% load static %}
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Column 1: Brand & Tagline -->
+        <div class="footer-column">
+            <h3>Lira City 311</h3>
+            <p>The official Automated Complaint Management System for Lira City. Report, track, and resolve municipal service issues efficiently.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="{% url 'submit_complaint' %}">📝 Report an Issue</a></li>
+                <li><a href="{% url 'check_status' %}">🔍 Track a Request</a></li>
+                <li><a href="{% url 'complaint_categories' %}">📋 All Services</a></li>
+                {% if user.is_authenticated and user.role == 'staff' or user.role == 'admin' %}
+                
+                {% endif %}
+                <li><a href="{% url 'faq' %}">❓ Help & FAQ</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Top Categories -->
+        <div class="footer-column">
+            <h3>Top Categories</h3>
+            <ul>
+                <li><a href="{% url 'complaint_categories' %}?cat=waste">🗑️ Garbage & Sanitation</a></li>
+                <li><a href="{% url 'complaint_categories' %}?cat=roads">🛣️ Roads & Potholes</a></li>
+                <li><a href="{% url 'complaint_categories' %}?cat=water">💧 Water Supply</a></li>
+                <li><a href="{% url 'complaint_categories' %}?cat=lights">💡 Streetlights</a></li>
+                <li><a href="{% url 'complaint_categories' %}?cat=health">🏥 Public Health</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 4: Contact only (no newsletter) -->
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+                <li><i class="fas fa-map-marker-alt"></i> Lira City Hall, Lira, Uganda</li>
+                <li><i class="fas fa-phone-alt"></i> +256 (0) 471 660 311</li>
+                <li><i class="fas fa-envelope"></i> 311@liracity.go.ug</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <p>&copy; 2026 Lira City Council. ACMS Prototype. Built as a final‑year project demonstrator.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top" title="Go to top">↑</button>

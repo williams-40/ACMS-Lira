@@ -1,0 +1,4 @@
+:root{--purple:#6C63FF;--purple-light:#EEF0FF;}
+.info-label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#64748B;margin-bottom:4px;}
+.attachment-img{width:100%;height:120px;object-fit:cover;border-radius:12px;transition:transform 0.2s;}
+.attachment-img:hover{transform:scale(1.02);}

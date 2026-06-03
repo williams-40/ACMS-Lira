@@ -1,0 +1,41 @@
+/* Error pages (404, 500, etc.) */
+.error-container {
+    text-align: center;
+    padding: 80px 20px;
+}
+.error-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+.error-icon-404 {
+    color: #4a6cf7;
+}
+.error-icon-500 {
+    color: #ff6b6b;
+}
+.error-container h1 {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+.error-container h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+.error-container p {
+    color: #666;
+    margin-bottom: 32px;
+}
+.error-container .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #4a6cf7, #ff6b6b);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.error-container .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74,108,247,0.3);
+}

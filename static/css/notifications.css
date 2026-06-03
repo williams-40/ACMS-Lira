@@ -1,0 +1,50 @@
+/* ===== notifications.css – Purple/Pink Theme ===== */
+:root {
+    --purple: #6C63FF; --purple-light: #EEF0FF; --pink: #F26D7D;
+    --mid: #9B5DE5; --navy: #0D2A52; --text-dark: #1E293B;
+    --text-muted: #64748B; --white: #FFFFFF; --bg-light: #F5F6FA;
+    --shadow-sm: 0 4px 12px rgba(108,99,255,0.08);
+    --gradient: linear-gradient(135deg, var(--purple), var(--mid), var(--pink));
+}
+.container { max-width: 760px; margin: 0 auto; padding: 36px 20px; }
+.header { margin-bottom: 28px; }
+.header h1 { font-size: 1.9rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.header p { color: var(--text-muted); font-size: 0.9rem; }
+.card {
+    background: white; border-radius: 20px;
+    border: 1.5px solid rgba(108,99,255,0.1);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.notification {
+    display: flex; gap: 16px; padding: 18px 22px;
+    border-bottom: 1px solid #F1F5F9;
+    transition: background 0.2s;
+    align-items: flex-start;
+}
+.notification:last-child { border-bottom: none; }
+.notification:hover { background: var(--bg-light); }
+.notification.unread { background: #FAFBFF; border-left: 3px solid var(--purple); }
+.notification.unread:hover { background: var(--purple-light); }
+.icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--purple-light); display: flex;
+    align-items: center; justify-content: center; font-size: 1.1rem;
+    flex-shrink: 0;
+}
+.content { flex: 1; min-width: 0; }
+.top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.top strong { font-size: 0.9rem; color: var(--navy); font-weight: 700; }
+.ref {
+    background: var(--purple-light); color: var(--purple);
+    padding: 2px 10px; border-radius: 30px;
+    font-size: 0.72rem; font-weight: 700; font-family: monospace;
+}
+.badge {
+    background: var(--gradient); color: white;
+    padding: 2px 10px; border-radius: 30px;
+    font-size: 0.68rem; font-weight: 800;
+    letter-spacing: 0.5px;
+}
+.message { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.5; }
+.time { font-size: 0.75rem; color: #94A3B8; }
+.empty-msg { padding: 48px; text-align: center; color: var(--text-muted); }

@@ -1,0 +1,85 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block title %}My Complaints – Lira 311{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/my_complaints.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="complaints-container">
+
+    <div class="header">
+        <div>
+            <h1>My Complaints</h1>
+            <p>Track the progress of issues you've reported.</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by title, ref, location...">
+        </div>
+    </div>
+
+    <!-- Filter tabs (coloured to match your theme) -->
+    <div class="tabs" id="statusFilters">
+        <button data-status="all" class="active">All</button>
+        <button data-status="submitted">Submitted</button>
+        <button data-status="pending">Pending</button>
+        <button data-status="in_progress">In Progress</button>
+        <button data-status="resolved">Resolved</button>
+    </div>
+
+    <!-- Complaints list -->
+    <div class="complaints-list" id="complaintsList">
+        {% for comp in complaints %}
+        <div class="complaint-card"
+             data-status="{{ comp.status.status_name|default:'pending' }}"
+             data-ref="{{ comp.reference_number|lower }}"
+             data-title="{{ comp.title|lower }}"
+             data-location="{{ comp.location|default:''|lower }}">
+            <div class="card-left">
+                <div class="top-info">
+                    <span class="ref">{{ comp.reference_number }}</span>
+                    <span class="category">{{ comp.category.name|default:"General" }}</span>
+                </div>
+                <h3>{{ comp.title }}</h3>
+                <p class="description">{{ comp.description|truncatechars:100 }}</p>
+                <div class="meta">
+                    <span>📍 {{ comp.location|default:"No location" }}</span>
+                    <span>📅 {{ comp.timestamp|date:"d/m/Y" }}</span>
+                </div>
+            </div>
+            <div class="card-right">
+                <span class="status status-{{ comp.status.status_name|default:'pending' }}">
+                    ● {{ comp.status.get_status_name_display|default:"Pending" }}
+                </span>
+                <a href="{% url 'accounts:complaint_detail' comp.reference_number %}" class="view-link">View details →</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-msg">
+            <p>You have not submitted any complaints yet.</p>
+            <a href="{% url 'submit_complaint' %}" class="view-link">Report an issue →</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if complaints.has_other_pages %}
+    <div class="pagination">
+        {% if complaints.has_previous %}
+            <a href="?page=1">« First</a>
+            <a href="?page={{ complaints.previous_page_number }}">‹ Previous</a>
+        {% endif %}
+        <span class="current">Page {{ complaints.number }} of {{ complaints.paginator.num_pages }}</span>
+        {% if complaints.has_next %}
+            <a href="?page={{ complaints.next_page_number }}">Next ›</a>
+            <a href="?page={{ complaints.paginator.num_pages }}">Last »</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/my_complaints.js' %}"></script>
+{% endblock %}
